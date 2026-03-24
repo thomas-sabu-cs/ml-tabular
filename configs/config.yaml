@@ -1,0 +1,28 @@
+# =============================================================================
+# Tabular classification — training defaults
+# Edit paths and hyperparameters here; CLI flags override these when provided.
+# =============================================================================
+
+# Required for training (unless you pass --data_path / --target_column on CLI)
+data_path: data/sample.csv
+target_column: target
+
+# Model & split
+model_name: logistic_regression
+random_state: 42
+test_size: 0.2
+
+# Cross-validation: set to 2 or more to run stratified K-fold CV on the training
+# split before fitting the final model on the full training set (0 = disabled).
+cv_folds: 0
+
+# Serialized pipeline (preprocessing + estimator)
+output_path: artifacts/model.joblib
+
+# Evaluation defaults (used by `make evaluate` / `python -m src.evaluate`)
+evaluation:
+  model_path: artifacts/model.joblib
+  # data_path / target_column default to top-level keys if omitted
+
+logging:
+  level: INFO
